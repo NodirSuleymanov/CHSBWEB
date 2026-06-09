@@ -1,0 +1,278 @@
+/* ─── Reset & Base ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f0f4f8;
+  color: #1a202c;
+  min-height: 100vh;
+  padding: 24px 16px 60px;
+}
+
+/* ─── Container ─────────────────────────────────────────── */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ─── Header ────────────────────────────────────────────── */
+.header {
+  text-align: center;
+  padding: 32px 0 8px;
+}
+.header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2b6cb0;
+  margin-bottom: 8px;
+}
+.header p {
+  color: #718096;
+  font-size: 1rem;
+}
+
+/* ─── Upload Area ───────────────────────────────────────── */
+.upload-area {
+  background: #fff;
+  border: 2.5px dashed #90cdf4;
+  border-radius: 16px;
+  padding: 48px 32px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.upload-area:hover,
+.upload-area.dragover {
+  border-color: #2b6cb0;
+  background: #ebf8ff;
+}
+.upload-icon { font-size: 3rem; line-height: 1; }
+.upload-title { font-size: 1.1rem; font-weight: 600; color: #2d3748; }
+.upload-sub   { color: #a0aec0; font-size: 0.9rem; }
+.upload-hint  { color: #a0aec0; font-size: 0.8rem; margin-top: 4px; }
+
+.btn-upload {
+  display: inline-block;
+  background: #2b6cb0;
+  color: #fff;
+  padding: 10px 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: background 0.2s;
+  border: none;
+}
+.btn-upload:hover { background: #2c5282; }
+
+/* ─── File List ─────────────────────────────────────────── */
+.file-list {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px 24px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+}
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 14px;
+  font-size: 1rem;
+}
+.btn-clear {
+  background: none;
+  border: 1.5px solid #fc8181;
+  color: #e53e3e;
+  padding: 5px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+.btn-clear:hover { background: #fff5f5; }
+
+.file-list ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.file-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f7fafc;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.92rem;
+}
+.file-icon  { font-size: 1.2rem; }
+.file-name  { flex: 1; font-weight: 500; color: #2d3748; word-break: break-all; }
+.file-size  { color: #a0aec0; font-size: 0.82rem; white-space: nowrap; }
+.btn-remove {
+  background: none;
+  border: none;
+  color: #a0aec0;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 2px 6px;
+  border-radius: 5px;
+  transition: color 0.2s, background 0.2s;
+}
+.btn-remove:hover { color: #e53e3e; background: #fff5f5; }
+
+/* ─── Calc Button ───────────────────────────────────────── */
+.calc-row {
+  display: flex;
+  justify-content: center;
+}
+.btn-calc {
+  background: linear-gradient(135deg, #2b6cb0, #4299e1);
+  color: #fff;
+  border: none;
+  padding: 14px 48px;
+  border-radius: 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(66,153,225,0.35);
+  transition: transform 0.15s, box-shadow 0.15s;
+  letter-spacing: 0.3px;
+}
+.btn-calc:hover   { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(66,153,225,0.45); }
+.btn-calc:active  { transform: translateY(0); }
+.btn-calc:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+/* ─── Loading ───────────────────────────────────────────── */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 1rem;
+  color: #4299e1;
+  font-weight: 600;
+  padding: 20px;
+}
+.spinner {
+  width: 28px; height: 28px;
+  border: 3px solid #bee3f8;
+  border-top-color: #2b6cb0;
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ─── Summary Cards ─────────────────────────────────────── */
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px;
+  margin-bottom: 8px;
+}
+.card {
+  border-radius: 12px;
+  padding: 20px 16px;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+.card-val   { font-size: 1.8rem; font-weight: 800; line-height: 1.1; }
+.card-label { font-size: 0.78rem; margin-top: 6px; opacity: 0.9; font-weight: 500; }
+
+.card-blue   { background: linear-gradient(135deg, #3182ce, #63b3ed); }
+.card-green  { background: linear-gradient(135deg, #38a169, #68d391); }
+.card-purple { background: linear-gradient(135deg, #6b46c1, #9f7aea); }
+.card-orange { background: linear-gradient(135deg, #dd6b20, #f6ad55); }
+.card-red    { background: linear-gradient(135deg, #c53030, #fc8181); }
+
+/* ─── Sheet Section ─────────────────────────────────────── */
+.sheet-section {
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.07);
+  margin-bottom: 20px;
+}
+
+.sheet-header {
+  background: linear-gradient(135deg, #ebf8ff, #e6fffa);
+  padding: 16px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.sheet-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sheet-file  { font-weight: 700; color: #2b6cb0; font-size: 0.97rem; }
+.sheet-name  { color: #4a5568; font-size: 0.95rem; }
+
+.sheet-stats { display: flex; gap: 16px; flex-wrap: wrap; }
+.stat        { font-size: 0.85rem; color: #4a5568; }
+.stat b      { color: #2d3748; }
+
+/* ─── Result Table ──────────────────────────────────────── */
+.result-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.result-table thead tr {
+  background: #f7fafc;
+}
+.result-table th {
+  padding: 11px 16px;
+  text-align: left;
+  font-weight: 700;
+  color: #4a5568;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #e2e8f0;
+}
+.result-table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid #f0f4f8;
+  color: #2d3748;
+}
+.result-table tbody tr:hover  { background: #f7fafc; }
+.result-table tbody tr:last-child td { border-bottom: none; }
+
+.result-table th:nth-child(1),
+.result-table td:nth-child(1) { width: 50px; text-align: center; color: #a0aec0; }
+
+.score-cell { font-weight: 700; font-size: 1rem; color: #2b6cb0; text-align: center; }
+.result-table th:nth-child(3),
+.result-table td:nth-child(3) { text-align: center; width: 110px; }
+.result-table th:nth-child(4),
+.result-table td:nth-child(4) { text-align: center; width: 110px; }
+
+/* ─── Badge ─────────────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.badge-high { background: #c6f6d5; color: #22543d; }
+.badge-mid  { background: #fefcbf; color: #744210; }
+.badge-low  { background: #fed7d7; color: #742a2a; }
+.badge-none { background: #e2e8f0; color: #718096; }
+
+/* ─── Responsive ────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .header h1 { font-size: 1.5rem; }
+  .upload-area { padding: 32px 16px; }
+  .sheet-header { flex-direction: column; align-items: flex-start; }
+  .result-table { font-size: 0.82rem; }
+  .result-table th, .result-table td { padding: 8px 10px; }
+  .card-val { font-size: 1.4rem; }
+}

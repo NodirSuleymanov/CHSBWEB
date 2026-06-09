@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHSB Ball Hisoblash</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h1>📊 CHSB Ball Hisoblash</h1>
+      <p>Excel fayllarni tashlang — CHSB ballar avtomatik hisoblanadi</p>
+    </div>
+
+    <!-- Upload zona -->
+    <div class="upload-area" id="uploadArea">
+      <div class="upload-icon">📂</div>
+      <p class="upload-title">Fayllarni shu yerga tashlang</p>
+      <p class="upload-sub">yoki</p>
+      <label class="btn-upload" for="fileInput">Fayl tanlash</label>
+      <input type="file" id="fileInput" accept=".xlsx,.xls,.xlsm" multiple hidden />
+      <p class="upload-hint">.xlsx, .xls, .xlsm formatlar qo'llab-quvvatlanadi</p>
+    </div>
+
+    <!-- Yuklangan fayllar ro'yxati -->
+    <div class="file-list" id="fileList" style="display:none;">
+      <div class="section-title">
+        <span>📁 Yuklangan fayllar</span>
+        <button class="btn-clear" id="clearBtn">🗑 Tozalash</button>
+      </div>
+      <ul id="fileItems"></ul>
+    </div>
+
+    <!-- Hisoblash tugmasi -->
+    <div class="calc-row" id="calcRow" style="display:none;">
+      <button class="btn-calc" id="calcBtn">⚡ Hisoblash</button>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading" id="loading" style="display:none;">
+      <div class="spinner"></div>
+      <span>Hisoblanmoqda...</span>
+    </div>
+
+    <!-- Natijalar -->
+    <div class="results" id="results" style="display:none;">
+
+      <!-- Umumiy xulosa kartalar -->
+      <div class="summary-cards" id="summaryCards"></div>
+
+      <!-- Har bir fayl/varaq natijalari -->
+      <div id="sheetResults"></div>
+
+    </div>
+  </div>
+
+  <!-- SheetJS CDN -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
